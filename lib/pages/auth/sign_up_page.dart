@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class SignUpPage extends StatefulWidget {
@@ -18,7 +18,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
   bool _showPassword = false;
   bool _showConfirm = false;
-  bool _busy = false;
+  final bool _busy = false;
 
   static const Color cream = Color(0xFFF6F1E7);
   static const Color green = Color(0xFF204F36);
@@ -68,9 +68,9 @@ class _SignUpPageState extends State<SignUpPage> {
   }
 
   OutlineInputBorder _outline(Color color) => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: color),
-      );
+    borderRadius: BorderRadius.circular(14),
+    borderSide: BorderSide(color: color),
+  );
 
   Widget _field({
     Key? key,
@@ -112,8 +112,9 @@ class _SignUpPageState extends State<SignUpPage> {
                 tooltip: revealed ? 'Hide password' : 'Show password',
                 onPressed: _busy ? null : onReveal,
                 icon: Icon(
-                  revealed ? Icons.visibility_off_outlined
-                           : Icons.visibility_outlined,
+                  revealed
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
                   size: 20,
                   color: muted,
                 ),
@@ -134,10 +135,7 @@ class _SignUpPageState extends State<SignUpPage> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(
-              'lib/assets/images/signup_hero.png',
-              fit: BoxFit.cover,
-            ),
+            Image.asset('lib/assets/images/signup_hero.png', fit: BoxFit.cover),
             Positioned(
               bottom: 16,
               left: 0,
@@ -187,7 +185,10 @@ class _SignUpPageState extends State<SignUpPage> {
                 child: Text(
                   _busy ? 'Please wait…' : 'Sign Up',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),
@@ -228,14 +229,19 @@ class _SignUpPageState extends State<SignUpPage> {
                               'Create Account',
                               textAlign: TextAlign.center,
                               style: GoogleFonts.aleo(
-                                fontSize: 32, height: 45 / 32, color: green,
+                                fontSize: 32,
+                                height: 45 / 32,
+                                color: green,
                               ),
                             ),
                             const SizedBox(height: 6),
                             Text(
                               'Join and start spotting wildlife',
                               textAlign: TextAlign.center,
-                              style: const TextStyle(fontSize: 15, color: muted),
+                              style: const TextStyle(
+                                fontSize: 15,
+                                color: muted,
+                              ),
                             ),
                             const SizedBox(height: 24),
                             _field(
@@ -244,7 +250,8 @@ class _SignUpPageState extends State<SignUpPage> {
                               icon: Icons.person_outline,
                               autofill: AutofillHints.name,
                               validator: (v) => (v?.trim().isEmpty ?? true)
-                                  ? 'Enter your name.' : null,
+                                  ? 'Enter your name.'
+                                  : null,
                             ),
                             const SizedBox(height: 18),
                             _field(
@@ -284,12 +291,12 @@ class _SignUpPageState extends State<SignUpPage> {
                               icon: Icons.lock_outline,
                               password: true,
                               revealed: _showConfirm,
-                              onReveal: () => setState(
-                                () => _showConfirm = !_showConfirm,
-                              ),
+                              onReveal: () =>
+                                  setState(() => _showConfirm = !_showConfirm),
                               last: true,
                               validator: (v) => v == _password.text
-                                  ? null : 'Passwords don\'t match.',
+                                  ? null
+                                  : 'Passwords don\'t match.',
                             ),
                             const SizedBox(height: 24),
                             _primaryButton(),
@@ -300,11 +307,16 @@ class _SignUpPageState extends State<SignUpPage> {
                               children: [
                                 Text(
                                   'Already have an account?',
-                                  style: const TextStyle(fontSize: 14, color: muted),
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    color: muted,
+                                  ),
                                 ),
                                 TextButton(
                                   onPressed: _busy ? null : _goBackToLogin,
-                                  style: TextButton.styleFrom(foregroundColor: link),
+                                  style: TextButton.styleFrom(
+                                    foregroundColor: link,
+                                  ),
                                   child: const Text('Log In'),
                                 ),
                               ],

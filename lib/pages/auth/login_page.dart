@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'sign_up_page.dart';
@@ -17,7 +17,7 @@ class _LoginPageState extends State<LoginPage> {
   final _password = TextEditingController();
 
   bool _showPassword = false;
-  bool _busy = false;
+  final bool _busy = false;
 
   static const Color cream = Color(0xFFF6F1E7);
   static const Color green = Color(0xFF204F36);
@@ -67,15 +67,14 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _openSignUp() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const SignUpPage()),
-    );
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const SignUpPage()));
   }
 
   OutlineInputBorder _outline(Color color) => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: color),
-      );
+    borderRadius: BorderRadius.circular(14),
+    borderSide: BorderSide(color: color),
+  );
 
   Widget _field({
     Key? key,
@@ -117,8 +116,9 @@ class _LoginPageState extends State<LoginPage> {
                 tooltip: revealed ? 'Hide password' : 'Show password',
                 onPressed: _busy ? null : onReveal,
                 icon: Icon(
-                  revealed ? Icons.visibility_off_outlined
-                           : Icons.visibility_outlined,
+                  revealed
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
                   size: 20,
                   color: muted,
                 ),
@@ -169,7 +169,10 @@ class _LoginPageState extends State<LoginPage> {
                 child: Text(
                   _busy ? 'Please wait…' : 'Log In',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),
@@ -209,13 +212,18 @@ class _LoginPageState extends State<LoginPage> {
                 borderRadius: BorderRadius.circular(2),
               ),
               child: const Center(
-                child: Text('G', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                child: Text(
+                  'G',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                ),
               ),
             ),
             const SizedBox(width: 12),
             const Flexible(
-              child: Text('Continue with Google',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+              child: Text(
+                'Continue with Google',
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+              ),
             ),
           ],
         ),
@@ -226,7 +234,9 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     const labelStyle = TextStyle(
-      color: ink, fontSize: 14, fontWeight: FontWeight.w700,
+      color: ink,
+      fontSize: 14,
+      fontWeight: FontWeight.w700,
     );
 
     return Scaffold(
@@ -253,14 +263,19 @@ class _LoginPageState extends State<LoginPage> {
                               'Welcome back',
                               textAlign: TextAlign.center,
                               style: GoogleFonts.aleo(
-                                fontSize: 32, height: 45 / 32, color: green,
+                                fontSize: 32,
+                                height: 45 / 32,
+                                color: green,
                               ),
                             ),
                             const SizedBox(height: 6),
                             Text(
                               'Log in to continue your wildlife adventure',
                               textAlign: TextAlign.center,
-                              style: const TextStyle(fontSize: 15, color: muted),
+                              style: const TextStyle(
+                                fontSize: 15,
+                                color: muted,
+                              ),
                             ),
                             const SizedBox(height: 24),
                             const Text('Email', style: labelStyle),
@@ -286,8 +301,10 @@ class _LoginPageState extends State<LoginPage> {
                                     foregroundColor: link,
                                     padding: EdgeInsets.zero,
                                   ),
-                                  child: const Text('Forgot Password?',
-                                      style: TextStyle(fontSize: 13)),
+                                  child: const Text(
+                                    'Forgot Password?',
+                                    style: TextStyle(fontSize: 13),
+                                  ),
                                 ),
                               ],
                             ),
@@ -313,15 +330,24 @@ class _LoginPageState extends State<LoginPage> {
                             _primaryButton(),
                             const Padding(
                               padding: EdgeInsets.symmetric(vertical: 18),
-                              child: Row(children: [
-                                Expanded(child: Divider(color: border)),
-                                Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 18),
-                                  child: Text('or',
-                                      style: TextStyle(fontSize: 14, color: muted)),
-                                ),
-                                Expanded(child: Divider(color: border)),
-                              ]),
+                              child: Row(
+                                children: [
+                                  Expanded(child: Divider(color: border)),
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 18,
+                                    ),
+                                    child: Text(
+                                      'or',
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        color: muted,
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(child: Divider(color: border)),
+                                ],
+                              ),
                             ),
                             _googleButton(),
                             const SizedBox(height: 16),
@@ -331,11 +357,16 @@ class _LoginPageState extends State<LoginPage> {
                               children: [
                                 Text(
                                   'Don\'t have an account?',
-                                  style: const TextStyle(fontSize: 14, color: muted),
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    color: muted,
+                                  ),
                                 ),
                                 TextButton(
                                   onPressed: _busy ? null : _openSignUp,
-                                  style: TextButton.styleFrom(foregroundColor: link),
+                                  style: TextButton.styleFrom(
+                                    foregroundColor: link,
+                                  ),
                                   child: const Text('Sign Up'),
                                 ),
                               ],
