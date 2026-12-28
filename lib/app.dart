@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'pages/splash/splash_page.dart';
 import 'pages/onboarding/onboarding_screen.dart';
@@ -19,6 +19,7 @@ class WildlifeTourismApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF204F36)),
         scaffoldBackgroundColor: const Color(0xFFF6F1E7),
       ),
+      home: const DashboardPage(),
       initialRoute: '/splash',
       routes: {
         '/splash': (context) => const SplashPage(),

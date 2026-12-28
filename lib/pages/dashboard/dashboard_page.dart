@@ -1,89 +1,74 @@
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 
-class DashboardPage extends StatelessWidget {
+import '../../models/dashboard_models.dart';
+import '../../widgets/dashboard/dashboard_bottom_nav.dart';
+import '../bottom_page/home_page.dart';
+import '../bottom_page/local_page.dart';
+import '../bottom_page/profile_page.dart';
+import '../bottom_page/routes_page.dart';
+import '../bottom_page/scan_page.dart';
+
+class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
+
+  @override
+  State<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
+  int _selectedTabIndex = 0;
 
   static const Color cream = Color(0xFFF6F1E7);
   static const Color green = Color(0xFF204F36);
-  static const Color muted = Color(0xFF657467);
-  static const Color white = Colors.white;
+
+  void _handleTabSelected(int index) {
+    if (index == _selectedTabIndex) return;
+    setState(() => _selectedTabIndex = index);
+  }
+
+  void _handleFeatureTap(DashboardFeature feature) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('${feature.title} is coming soon.'),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: green,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          duration: const Duration(seconds: 3),
+        ),
+      );
+  }
+
+  void _handleScanTap() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (routeContext) {
+          return ScanPage(onClose: () => Navigator.of(routeContext).pop());
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: cream,
-      appBar: AppBar(
-        backgroundColor: green,
-        foregroundColor: white,
-        elevation: 0,
-        title: Text(
-          'Wildlife Tourism',
-          style: GoogleFonts.aleo(
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        centerTitle: true,
+      body: IndexedStack(
+        index: _selectedTabIndex,
+        children: [
+          HomePage(onFeatureTap: _handleFeatureTap),
+          const EcoRoutesPage(),
+          const LocalCommunityPage(),
+          const ProfilePage(),
+        ],
       ),
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(30),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  width: 120,
-                  height: 120,
-                  decoration: BoxDecoration(
-                    color: green.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(60),
-                  ),
-                  child: const Icon(Icons.dashboard_outlined, size: 60, color: green),
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  'Dashboard',
-                  style: GoogleFonts.aleo(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: green,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  'Your wildlife adventure begins here.\nThis page is under construction.',
-                  style: GoogleFonts.karla(
-                    fontSize: 16,
-                    color: muted,
-                    height: 1.5,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 32),
-                FilledButton.icon(
-                  onPressed: () {
-                    Navigator.of(context).pushNamedAndRemoveUntil(
-                      '/onboarding',
-                      (route) => false,
-                    );
-                  },
-                  icon: const Icon(Icons.logout),
-                  label: const Text('Logout'),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: green,
-                    foregroundColor: white,
-                    minimumSize: const Size.fromHeight(50),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
+      bottomNavigationBar: DashboardBottomNav(
+        selectedIndex: _selectedTabIndex,
+        onTabSelected: _handleTabSelected,
+        onScanTap: _handleScanTap,
       ),
     );
   }
