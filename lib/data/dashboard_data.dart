@@ -96,6 +96,9 @@ const List<LocalSighting> kRecentSightings = [
   LocalSighting(
     title: 'Rhino near Laal Mati',
     subtitle: 'Shared by Guide Ram · 25 mins ago',
+    description:
+        'A greater one-horned rhino was grazing calmly along the Laal Mati floodplain, with clear tracks leading toward the riverbank.',
+    location: 'Laal Mati floodplain, Bardiya',
     icon: Icons.pets_rounded,
     accent: Color(0xFF204F36),
     tint: Color(0xFFE4EDE2),
@@ -106,6 +109,9 @@ const List<LocalSighting> kRecentSightings = [
   LocalSighting(
     title: 'Tiger tracks near Khata Corridor',
     subtitle: 'Shared by Guide Sita · 1 hr ago',
+    description:
+        'Fresh pugmarks were spotted along the forest track near the Khata Corridor buffer zone. Guides advise keeping a safe distance.',
+    location: 'Khata Corridor, Bardiya',
     icon: Icons.pets_rounded,
     accent: Color(0xFFC8732B),
     tint: Color(0xFFF6E8D8),
@@ -115,6 +121,9 @@ const List<LocalSighting> kRecentSightings = [
   LocalSighting(
     title: 'Gharial basking on the Karnali bank',
     subtitle: 'Shared by Naturalist Dev · 2 hrs ago',
+    description:
+        'A gharial was seen basking on a quiet sandbank of the Karnali river. Please keep noise low and stay on the marked trail.',
+    location: 'Karnali riverbank, Bardiya',
     icon: Icons.waves_rounded,
     accent: Color(0xFF2F6690),
     tint: Color(0xFFE1ECF3),

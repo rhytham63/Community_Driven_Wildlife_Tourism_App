@@ -10,9 +10,14 @@ import '../../widgets/dashboard/recent_sightings_list.dart';
 import '../../widgets/dashboard/section_title.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key, required this.onFeatureTap});
+  const HomePage({
+    super.key,
+    required this.onFeatureTap,
+    required this.onSightingTap,
+  });
 
   final ValueChanged<DashboardFeature> onFeatureTap;
+  final ValueChanged<LocalSighting> onSightingTap;
 
   static const Color cream = Color(0xFFF6F1E7);
   static const double _headerOverlap = 56;
@@ -59,8 +64,10 @@ class HomePage extends StatelessWidget {
                           const EcoRouteCard(route: kSuggestedEcoRoute),
                           const SizedBox(height: 26),
                           const SectionTitle(title: kSightingsSectionTitle),
-                          const RecentSightingsList(
-                              sightings: kRecentSightings),
+                          RecentSightingsList(
+                            sightings: kRecentSightings,
+                            onSightingTap: onSightingTap,
+                          ),
                           const SizedBox(height: 28),
                         ],
                       ),

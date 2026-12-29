@@ -2,12 +2,15 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/dashboard_data.dart';
+import '../../models/dashboard_models.dart';
 import '../../widgets/dashboard/dashboard_page_header.dart';
 import '../../widgets/dashboard/recent_sightings_list.dart';
 import '../../widgets/dashboard/section_title.dart';
 
 class LocalCommunityPage extends StatelessWidget {
-  const LocalCommunityPage({super.key});
+  const LocalCommunityPage({super.key, required this.onSightingTap});
+
+  final ValueChanged<LocalSighting> onSightingTap;
 
   static const Color cream = Color(0xFFF6F1E7);
   static const Color white = Color(0xFFFFFEFA);
@@ -39,7 +42,10 @@ class LocalCommunityPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         const SectionTitle(title: 'Latest reports'),
-                        const RecentSightingsList(sightings: kRecentSightings),
+                        RecentSightingsList(
+                          sightings: kRecentSightings,
+                          onSightingTap: onSightingTap,
+                        ),
                         const SizedBox(height: 22),
                         Container(
                           padding: const EdgeInsets.all(14),

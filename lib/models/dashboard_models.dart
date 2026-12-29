@@ -62,6 +62,8 @@ class LocalSighting {
   const LocalSighting({
     required this.title,
     required this.subtitle,
+    required this.description,
+    required this.location,
     required this.icon,
     required this.accent,
     required this.tint,
@@ -72,6 +74,8 @@ class LocalSighting {
 
   final String title;
   final String subtitle;
+  final String description;
+  final String location;
   final IconData icon;
   final Color accent;
   final Color tint;
