@@ -2,8 +2,15 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ScanPage extends StatelessWidget {
-  const ScanPage({super.key, required this.onClose});
+  const ScanPage({
+    super.key,
+    required this.codeController,
+    required this.onSubmitCode,
+    required this.onClose,
+  });
 
+  final TextEditingController codeController;
+  final ValueChanged<String> onSubmitCode;
   final VoidCallback onClose;
 
   static const Color cream = Color(0xFFF6F1E7);
@@ -135,30 +142,125 @@ class ScanPage extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 22),
                       ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 320),
-                        child: SizedBox(
-                          width: double.infinity,
-                          child: FilledButton(
-                            onPressed: onClose,
-                            style: FilledButton.styleFrom(
-                              backgroundColor: green,
-                              foregroundColor: white,
-                              elevation: 0,
-                              minimumSize: const Size.fromHeight(52),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(14),
+                              decoration: BoxDecoration(
+                                color: white,
+                                borderRadius: BorderRadius.circular(18),
+                                border: Border.all(color: border),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Text(
+                                    'Enter sighting code',
+                                    style: GoogleFonts.karla(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                      color: ink,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  TextField(
+                                    key: const ValueKey('scan_code_field'),
+                                    controller: codeController,
+                                    maxLength: 6,
+                                    textCapitalization:
+                                        TextCapitalization.characters,
+                                    textInputAction: TextInputAction.done,
+                                    onSubmitted: onSubmitCode,
+                                    style: GoogleFonts.karla(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                      color: ink,
+                                    ),
+                                    decoration: InputDecoration(
+                                      hintText: 'e.g. KHT482',
+                                      hintStyle: GoogleFonts.karla(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w400,
+                                        color: muted,
+                                      ),
+                                      counterText: '',
+                                      filled: true,
+                                      fillColor: cream,
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                        horizontal: 14,
+                                        vertical: 12,
+                                      ),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                        borderSide: const BorderSide(
+                                          color: border,
+                                        ),
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                        borderSide: const BorderSide(
+                                          color: green,
+                                          width: 1.6,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            child: Text(
-                              'Close',
-                              style: GoogleFonts.karla(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
+                            const SizedBox(height: 12),
+                            SizedBox(
+                              width: double.infinity,
+                              child: FilledButton(
+                                key: const ValueKey('scan_code_submit_button'),
+                                onPressed: () =>
+                                    onSubmitCode(codeController.text),
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: green,
+                                  foregroundColor: white,
+                                  elevation: 0,
+                                  minimumSize: const Size.fromHeight(52),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                ),
+                                child: Text(
+                                  'Link code',
+                                  style: GoogleFonts.karla(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
+                            const SizedBox(height: 10),
+                            SizedBox(
+                              width: double.infinity,
+                              child: OutlinedButton(
+                                onPressed: onClose,
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: green,
+                                  minimumSize: const Size.fromHeight(52),
+                                  side: const BorderSide(color: border),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                ),
+                                child: Text(
+                                  'Close',
+                                  style: GoogleFonts.karla(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],

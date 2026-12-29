@@ -19,9 +19,32 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage> {
   int _selectedTabIndex = 0;
   String _routeDifficultyFilter = 'All';
+  final TextEditingController _scanCodeController = TextEditingController();
 
   static const Color cream = Color(0xFFF6F1E7);
   static const Color green = Color(0xFF204F36);
+
+  @override
+  void dispose() {
+    _scanCodeController.dispose();
+    super.dispose();
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: green,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          duration: const Duration(seconds: 3),
+        ),
+      );
+  }
 
   void _handleTabSelected(int index) {
     if (index == _selectedTabIndex) return;
@@ -34,19 +57,19 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   void _handleFeatureTap(DashboardFeature feature) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text('${feature.title} is coming soon.'),
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: green,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-          duration: const Duration(seconds: 3),
-        ),
-      );
+    _showMessage('${feature.title} is coming soon.');
+  }
+
+  void _handleScanCodeSubmit(String code) {
+    final normalized = code.trim().toUpperCase();
+    final isValid = RegExp(r'^[A-Z0-9]{6}$').hasMatch(normalized);
+    if (isValid) {
+      _scanCodeController.clear();
+      FocusManager.instance.primaryFocus?.unfocus();
+      _showMessage('Code $normalized linked to your sightings.');
+    } else {
+      _showMessage('Enter a valid 6-character sighting code.');
+    }
   }
 
   void _handleSightingTap(LocalSighting sighting) {
@@ -70,7 +93,11 @@ class _DashboardPageState extends State<DashboardPage> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (routeContext) {
-          return ScanPage(onClose: () => Navigator.of(routeContext).pop());
+          return ScanPage(
+            codeController: _scanCodeController,
+            onSubmitCode: _handleScanCodeSubmit,
+            onClose: () => Navigator.of(routeContext).pop(),
+          );
         },
       ),
     );
