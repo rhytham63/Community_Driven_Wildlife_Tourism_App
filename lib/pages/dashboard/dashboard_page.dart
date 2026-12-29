@@ -18,6 +18,7 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage> {
   int _selectedTabIndex = 0;
+  String _routeDifficultyFilter = 'All';
 
   static const Color cream = Color(0xFFF6F1E7);
   static const Color green = Color(0xFF204F36);
@@ -25,6 +26,11 @@ class _DashboardPageState extends State<DashboardPage> {
   void _handleTabSelected(int index) {
     if (index == _selectedTabIndex) return;
     setState(() => _selectedTabIndex = index);
+  }
+
+  void _handleRouteFilterChanged(String filter) {
+    if (filter == _routeDifficultyFilter) return;
+    setState(() => _routeDifficultyFilter = filter);
   }
 
   void _handleFeatureTap(DashboardFeature feature) {
@@ -81,7 +87,10 @@ class _DashboardPageState extends State<DashboardPage> {
             onFeatureTap: _handleFeatureTap,
             onSightingTap: _handleSightingTap,
           ),
-          const EcoRoutesPage(),
+          EcoRoutesPage(
+            selectedFilter: _routeDifficultyFilter,
+            onFilterChanged: _handleRouteFilterChanged,
+          ),
           LocalCommunityPage(onSightingTap: _handleSightingTap),
           const ProfilePage(),
         ],
