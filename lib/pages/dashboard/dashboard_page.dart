@@ -26,6 +26,9 @@ class _DashboardPageState extends State<DashboardPage> {
       preference.id: preference.defaultValue,
   };
   final TextEditingController _scanCodeController = TextEditingController();
+  final TextEditingController _sightingSearchController =
+      TextEditingController();
+  String _sightingQuery = '';
 
   static const Color cream = Color(0xFFF6F1E7);
   static const Color green = Color(0xFF204F36);
@@ -33,6 +36,7 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   void dispose() {
     _scanCodeController.dispose();
+    _sightingSearchController.dispose();
     super.dispose();
   }
 
@@ -64,6 +68,15 @@ class _DashboardPageState extends State<DashboardPage> {
 
   void _handleFeatureTap(DashboardFeature feature) {
     _showMessage('${feature.title} is coming soon.');
+  }
+
+  void _handleSightingQueryChanged(String query) {
+    setState(() => _sightingQuery = query);
+  }
+
+  void _handleSightingSearchCleared() {
+    _sightingSearchController.clear();
+    setState(() => _sightingQuery = '');
   }
 
   void _handlePreferenceChanged(String id, bool value) {
@@ -141,7 +154,13 @@ class _DashboardPageState extends State<DashboardPage> {
             selectedFilter: _routeDifficultyFilter,
             onFilterChanged: _handleRouteFilterChanged,
           ),
-          LocalCommunityPage(onSightingTap: _handleSightingTap),
+          LocalCommunityPage(
+            onSightingTap: _handleSightingTap,
+            searchController: _sightingSearchController,
+            query: _sightingQuery,
+            onQueryChanged: _handleSightingQueryChanged,
+            onClearSearch: _handleSightingSearchCleared,
+          ),
           ProfilePage(
             preferences: _preferences,
             onPreferenceChanged: _handlePreferenceChanged,
