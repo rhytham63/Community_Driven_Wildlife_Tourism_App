@@ -19,6 +19,7 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage> {
   int _selectedTabIndex = 0;
   String _routeDifficultyFilter = 'All';
+  bool _hasRefreshed = false;
   final TextEditingController _scanCodeController = TextEditingController();
 
   static const Color cream = Color(0xFFF6F1E7);
@@ -58,6 +59,13 @@ class _DashboardPageState extends State<DashboardPage> {
 
   void _handleFeatureTap(DashboardFeature feature) {
     _showMessage('${feature.title} is coming soon.');
+  }
+
+  Future<void> _handleRefresh() async {
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    if (!mounted) return;
+    setState(() => _hasRefreshed = true);
+    _showMessage('Sightings refreshed.');
   }
 
   void _handleScanCodeSubmit(String code) {
@@ -113,6 +121,8 @@ class _DashboardPageState extends State<DashboardPage> {
           HomePage(
             onFeatureTap: _handleFeatureTap,
             onSightingTap: _handleSightingTap,
+            onRefresh: _handleRefresh,
+            hasRefreshed: _hasRefreshed,
           ),
           EcoRoutesPage(
             selectedFilter: _routeDifficultyFilter,
