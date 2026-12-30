@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/profile_data.dart';
 import '../../models/dashboard_models.dart';
 import '../../widgets/dashboard/dashboard_bottom_nav.dart';
 import '../../widgets/dashboard/sighting_card.dart';
@@ -20,6 +21,10 @@ class _DashboardPageState extends State<DashboardPage> {
   int _selectedTabIndex = 0;
   String _routeDifficultyFilter = 'All';
   bool _hasRefreshed = false;
+  final Map<String, bool> _preferences = {
+    for (final preference in kProfilePreferences)
+      preference.id: preference.defaultValue,
+  };
   final TextEditingController _scanCodeController = TextEditingController();
 
   static const Color cream = Color(0xFFF6F1E7);
@@ -59,6 +64,14 @@ class _DashboardPageState extends State<DashboardPage> {
 
   void _handleFeatureTap(DashboardFeature feature) {
     _showMessage('${feature.title} is coming soon.');
+  }
+
+  void _handlePreferenceChanged(String id, bool value) {
+    setState(() => _preferences[id] = value);
+    final title = kProfilePreferences
+        .firstWhere((preference) => preference.id == id)
+        .title;
+    _showMessage('$title ${value ? 'enabled' : 'disabled'}.');
   }
 
   Future<void> _handleRefresh() async {
@@ -129,7 +142,10 @@ class _DashboardPageState extends State<DashboardPage> {
             onFilterChanged: _handleRouteFilterChanged,
           ),
           LocalCommunityPage(onSightingTap: _handleSightingTap),
-          const ProfilePage(),
+          ProfilePage(
+            preferences: _preferences,
+            onPreferenceChanged: _handlePreferenceChanged,
+          ),
         ],
       ),
       bottomNavigationBar: DashboardBottomNav(

@@ -6,7 +6,14 @@ import '../../widgets/dashboard/dashboard_page_header.dart';
 import '../../widgets/dashboard/section_title.dart';
 
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
+  const ProfilePage({
+    super.key,
+    required this.preferences,
+    required this.onPreferenceChanged,
+  });
+
+  final Map<String, bool> preferences;
+  final void Function(String id, bool value) onPreferenceChanged;
 
   static const Color cream = Color(0xFFF6F1E7);
   static const Color white = Color(0xFFFFFEFA);
@@ -144,9 +151,46 @@ class ProfilePage extends StatelessWidget {
                             ],
                           ),
                         ),
+                        const SizedBox(height: 26),
+                        const SectionTitle(title: 'Preferences'),
+                        Container(
+                          decoration: BoxDecoration(
+                            color: white,
+                            borderRadius: BorderRadius.circular(22),
+                            border: Border.all(color: border),
+                          ),
+                          child: Column(
+                            children: [
+                              for (var i = 0;
+                                  i < kProfilePreferences.length;
+                                  i++) ...[
+                                if (i > 0)
+                                  Container(
+                                    height: 1,
+                                    color: border,
+                                    margin: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                    ),
+                                  ),
+                                _ProfilePreferenceRow(
+                                  icon: kProfilePreferences[i].icon,
+                                  title: kProfilePreferences[i].title,
+                                  subtitle: kProfilePreferences[i].subtitle,
+                                  value:
+                                      preferences[kProfilePreferences[i].id] ??
+                                          kProfilePreferences[i].defaultValue,
+                                  onChanged: (value) => onPreferenceChanged(
+                                    kProfilePreferences[i].id,
+                                    value,
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
                         const SizedBox(height: 18),
                         Text(
-                          'Profile editing and preferences are coming soon.',
+                          'Profile editing is coming soon.',
                           textAlign: TextAlign.center,
                           style: GoogleFonts.karla(
                             fontSize: 12.5,
@@ -205,6 +249,79 @@ class _ProfileStat extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ProfilePreferenceRow extends StatelessWidget {
+  const _ProfilePreferenceRow({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+      child: Row(
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: ProfilePage.greenTint,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, size: 20, color: ProfilePage.green),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: GoogleFonts.karla(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: ProfilePage.ink,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: GoogleFonts.karla(
+                    fontSize: 12,
+                    color: ProfilePage.muted,
+                    height: 1.25,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Switch(
+            value: value,
+            onChanged: onChanged,
+            activeTrackColor: ProfilePage.green,
+            activeThumbColor: Colors.white,
+            inactiveThumbColor: ProfilePage.white,
+            inactiveTrackColor: ProfilePage.border,
+            trackOutlineColor: const WidgetStatePropertyAll(
+              ProfilePage.border,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

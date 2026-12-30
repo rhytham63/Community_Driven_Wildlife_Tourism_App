@@ -26,3 +26,34 @@ const List<({IconData icon, String title, String subtitle})> kProfileDetails = [
     subtitle: 'Wildlife Tourism · Version 1.0.0',
   ),
 ];
+
+const List<
+    ({
+      String id,
+      IconData icon,
+      String title,
+      String subtitle,
+      bool defaultValue,
+    })> kProfilePreferences = [
+  (
+    id: 'sighting_alerts',
+    icon: Icons.notifications_active_rounded,
+    title: 'Sighting alerts',
+    subtitle: 'Get notified when new sightings are shared nearby',
+    defaultValue: true,
+  ),
+  (
+    id: 'route_updates',
+    icon: Icons.alt_route_rounded,
+    title: 'Route updates',
+    subtitle: 'Trail closures and low-impact route changes',
+    defaultValue: true,
+  ),
+  (
+    id: 'community_replies',
+    icon: Icons.forum_rounded,
+    title: 'Community replies',
+    subtitle: 'Mentions and replies from local guides',
+    defaultValue: false,
+  ),
+];
